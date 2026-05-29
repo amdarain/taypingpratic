@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="ALPHABOARD - Elite typing practice platform with cinematic animations and gamification">
+    <meta name="theme-color" content="#00d4ff">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="ALPHABOARD">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect fill='%2300d4ff' width='100' height='100' rx='20'/><text x='50' y='70' font-size='60' fill='white' text-anchor='middle' font-weight='bold'>A</text></svg>">
+    <link rel="apple-touch-icon"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'><rect fill='%2300d4ff' width='180' height='180' rx='40'/><text x='90' y='130' font-size='100' fill='white' text-anchor='middle' font-weight='bold'>A</text></svg>">
+    <title>ALPHABOARD - Elite Typing Practice</title>
+    <link rel="stylesheet" href="style.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&family=Inter:wght@300;400;600;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <!-- INTRO SCREEN -->
+    <div id="introScreen" class="screen intro-screen active">
+        <div class="intro-container">
+            <div class="logo-glow"></div>
+            <div class="logo">𝔸𝕾ℙ𝕳𝔸𝔹𝔬𝔸ℝ𝔻</div>
+            <div class="tagline">Elite Typing Mastery</div>
+            <div class="intro-description">Experience premium typing practice with cinematic animations and advanced
+                gamification</div>
+            <button class="btn-primary btn-large" onclick="transitionToHome()">
+                <span>START YOUR JOURNEY</span>
+                <div class="btn-glow"></div>
+            </button>
+        </div>
+        <!-- FLOATING PARTICLES -->
+        <div class="floating-particles">
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+        </div>
+    </div>
+
+    <!-- HOME SCREEN -->
+    <div id="homeScreen" class="screen home-screen">
+        <header class="navbar">
+            <div class="navbar-left">
+                <h1 class="app-title">ALPHABOARD</h1>
+            </div>
+            <nav class="navbar-center">
+                <a href="#" onclick="switchToStats()" class="nav-link">STATS</a>
+                <a href="#" onclick="switchToSettings()" class="nav-link">SETTINGS</a>
+            </nav>
+            <div class="navbar-right">
+                <button class="btn-icon" onclick="toggleTheme()" title="Toggle Theme">🌙</button>
+                <button class="btn-icon" onclick="toggleFullscreen()" title="Fullscreen">⛶</button>
+            </div>
+        </header>
+
+        <!-- USER PROFILE SECTION -->
+        <div class="profile-section">
+            <div class="profile-card glass-effect">
+                <div class="profile-header">
+                    <div class="profile-avatar">👤</div>
+                    <div class="profile-info">
+                        <h2 id="userName">User</h2>
+                        <p id="userRank">Beginner</p>
+                    </div>
+                </div>
+                <div class="profile-stats">
+                    <div class="stat-box">
+                        <span class="stat-value" id="userXP">0</span>
+                        <span class="stat-label">XP</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-value" id="userLevel">1</span>
+                        <span class="stat-label">LEVEL</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-value" id="userBestWPM">0</span>
+                        <span class="stat-label">BEST WPM</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- MAIN CONTENT -->
+        <div class="main-content">
+            <!-- MODE SELECTOR -->
+            <div class="mode-section">
+                <h3 class="section-title">SELECT MODE</h3>
+                <div class="mode-grid">
+                    <button class="mode-card glass-effect" onclick="selectMode('words')">
+                        <div class="mode-icon">📝</div>
+                        <div class="mode-name">Words</div>
+                        <div class="mode-desc">Single words</div>
+                    </button>
+                    <button class="mode-card glass-effect" onclick="selectMode('sentences')">
+                        <div class="mode-icon">📄</div>
+                        <div class="mode-name">Sentences</div>
+                        <div class="mode-desc">Full sentences</div>
+                    </button>
+                    <button class="mode-card glass-effect" onclick="selectMode('numbers')">
+                        <div class="mode-icon">🔢</div>
+                        <div class="mode-name">Numbers</div>
+                        <div class="mode-desc">Digit practice</div>
+                    </button>
+                    <button class="mode-card glass-effect" onclick="selectMode('symbols')">
+                        <div class="mode-icon">⚡</div>
+                        <div class="mode-name">Symbols</div>
+                        <div class="mode-desc">Special chars</div>
+                    </button>
+                    <button class="mode-card glass-effect" onclick="selectMode('code')">
+                        <div class="mode-icon">💻</div>
+                        <div class="mode-name">Code</div>
+                        <div class="mode-desc">Programming</div>
+                    </button>
+                    <button class="mode-card glass-effect" onclick="selectMode('paragraph')">
+                        <div class="mode-icon">📚</div>
+                        <div class="mode-name">Paragraph</div>
+                        <div class="mode-desc">Long text</div>
+                    </button>
+                    <button class="mode-card glass-effect" onclick="selectMode('custom')">
+                        <div class="mode-icon">✏️</div>
+                        <div class="mode-name">Custom</div>
+                        <div class="mode-desc">Your text</div>
+                    </button>
+                    <button class="mode-card glass-effect" onclick="selectMode('challenge')">
+                        <div class="mode-icon">⚔️</div>
+                        <div class="mode-name">Challenge</div>
+                        <div class="mode-desc">Speed race</div>
+                    </button>
+                </div>
+            </div>
+
+            <!-- DIFFICULTY SELECTOR -->
+            <div class="difficulty-section" id="difficultySection" style="display: none;">
+                <h3 class="section-title">SELECT DIFFICULTY</h3>
+                <div class="difficulty-buttons">
+                    <button class="btn-secondary" onclick="selectDifficulty('easy')">EASY</button>
+                    <button class="btn-secondary" onclick="selectDifficulty('medium')">MEDIUM</button>
+                    <button class="btn-secondary" onclick="selectDifficulty('hard')">HARD</button>
+                </div>
+            </div>
+
+            <!-- TIME SELECTOR -->
+            <div class="time-section" id="timeSection" style="display: none;">
+                <h3 class="section-title">SELECT TIME</h3>
+                <div class="time-buttons">
+                    <button class="btn-secondary" onclick="selectTime(15)">15s</button>
+                    <button class="btn-secondary" onclick="selectTime(30)">30s</button>
+                    <button class="btn-secondary" onclick="selectTime(60)">60s</button>
+                    <button class="btn-secondary" onclick="selectTime(120)">120s</button>
+                </div>
+            </div>
+
+            <!-- CUSTOM TEXT INPUT -->
+            <div class="custom-section" id="customSection" style="display: none;">
+                <h3 class="section-title">PASTE YOUR TEXT</h3>
+                <textarea id="customTextInput" class="glass-effect custom-textarea"
+                    placeholder="Paste your custom text here..."></textarea>
+                <button class="btn-primary" onclick="startTypingFromCustom()">START PRACTICE</button>
+            </div>
+
+            <!-- START BUTTON -->
+            <div class="start-section" id="startSection" style="display: none;">
+                <button class="btn-primary btn-large" onclick="startTyping()">
+                    <span>BEGIN TYPING</span>
+                    <div class="btn-glow"></div>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- TYPING SCREEN -->
+    <div id="typingScreen" class="screen typing-screen">
+        <div class="typing-header">
+            <div class="timer-container">
+                <div class="circular-timer">
+                    <svg viewBox="0 0 100 100">
+                        <defs>
+                            <linearGradient id="timerGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#00d4ff;stop-opacity:1" />
+                                <stop offset="100%" style="stop-color:#ff006e;stop-opacity:1" />
+                            </linearGradient>
+                        </defs>
+                        <circle cx="50" cy="50" r="45" class="timer-ring-bg"></circle>
+                        <circle cx="50" cy="50" r="45" class="timer-ring" id="timerRing"></circle>
+                    </svg>
+                    <div class="timer-text" id="timerText">60</div>
+                </div>
+            </div>
+
+            <div class="performance-metrics">
+                <div class="metric">
+                    <span class="metric-label">WPM</span>
+                    <span class="metric-value" id="wpmDisplay">0</span>
+                </div>
+                <div class="metric">
+                    <span class="metric-label">ACC</span>
+                    <span class="metric-value" id="accDisplay">100%</span>
+                </div>
+                <div class="metric">
+                    <span class="metric-label">ERRORS</span>
+                    <span class="metric-value" id="errorDisplay">0</span>
+                </div>
+                <div class="metric">
+                    <span class="metric-label">STREAK</span>
+                    <span class="metric-value" id="streakDisplay">0</span>
+                </div>
+            </div>
+
+            <div class="control-buttons">
+                <button class="btn-icon" id="pauseBtn" onclick="togglePause()" title="Pause">⏸</button>
+                <button class="btn-icon" id="restartBtn" onclick="restartTyping()" title="Restart">🔄</button>
+            </div>
+        </div>
+
+        <div class="typing-content">
+            <!-- TYPING TEXT AREA -->
+            <div class="text-display glass-effect">
+                <div class="text-preview">
+                    <span id="textPreview"></span>
+                    <div class="cursor-blink">|</div>
+                </div>
+            </div>
+
+            <!-- TYPING INPUT -->
+            <input type="text" id="typingInput" class="typing-input" placeholder="Start typing..." autocomplete="off"
+                spellcheck="false">
+
+            <!-- COMBO INDICATOR -->
+            <div class="combo-indicator" id="comboIndicator">
+                <span class="combo-text">Perfect Streak!</span>
+                <span class="combo-count" id="comboCount">0</span>
+            </div>
+        </div>
+
+        <!-- ON-SCREEN KEYBOARD -->
+        <div class="keyboard-container" id="keyboardContainer" style="display: none;">
+            <div class="keyboard glass-effect">
+                <div class="keyboard-row">
+                    <button class="key" data-key="1">1</button>
+                    <button class="key" data-key="2">2</button>
+                    <button class="key" data-key="3">3</button>
+                    <button class="key" data-key="4">4</button>
+                    <button class="key" data-key="5">5</button>
+                    <button class="key" data-key="6">6</button>
+                    <button class="key" data-key="7">7</button>
+                    <button class="key" data-key="8">8</button>
+                    <button class="key" data-key="9">9</button>
+                    <button class="key" data-key="0">0</button>
+                </div>
+                <div class="keyboard-row">
+                    <button class="key" data-key="q">Q</button>
+                    <button class="key" data-key="w">W</button>
+                    <button class="key" data-key="e">E</button>
+                    <button class="key" data-key="r">R</button>
+                    <button class="key" data-key="t">T</button>
+                    <button class="key" data-key="y">Y</button>
+                    <button class="key" data-key="u">U</button>
+                    <button class="key" data-key="i">I</button>
+                    <button class="key" data-key="o">O</button>
+                    <button class="key" data-key="p">P</button>
+                </div>
+                <div class="keyboard-row">
+                    <button class="key" data-key="a">A</button>
+                    <button class="key" data-key="s">S</button>
+                    <button class="key" data-key="d">D</button>
+                    <button class="key" data-key="f">F</button>
+                    <button class="key" data-key="g">G</button>
+                    <button class="key" data-key="h">H</button>
+                    <button class="key" data-key="j">J</button>
+                    <button class="key" data-key="k">K</button>
+                    <button class="key" data-key="l">L</button>
+                </div>
+                <div class="keyboard-row">
+                    <button class="key" data-key="z">Z</button>
+                    <button class="key" data-key="x">X</button>
+                    <button class="key" data-key="c">C</button>
+                    <button class="key" data-key="v">V</button>
+                    <button class="key" data-key="b">B</button>
+                    <button class="key" data-key="n">N</button>
+                    <button class="key" data-key="m">M</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- RESULTS SCREEN -->
+    <div id="resultsScreen" class="screen results-screen">
+        <div class="results-container glass-effect">
+            <div class="results-header">
+                <div class="victory-animation" id="victoryAnimation">
+                    <span class="victory-emoji">🎉</span>
+                </div>
+                <h1 id="resultsTitle">TEST COMPLETE!</h1>
+                <p id="resultsSubtitle">Excellent performance</p>
+            </div>
+
+            <div class="results-stats">
+                <div class="result-stat large">
+                    <span class="result-label">WPM</span>
+                    <span class="result-value" id="finalWPM">0</span>
+                </div>
+                <div class="result-stat">
+                    <span class="result-label">ACCURACY</span>
+                    <span class="result-value" id="finalAcc">0%</span>
+                </div>
+                <div class="result-stat">
+                    <span class="result-label">TOTAL CHARS</span>
+                    <span class="result-value" id="finalChars">0</span>
+                </div>
+                <div class="result-stat">
+                    <span class="result-label">ERRORS</span>
+                    <span class="result-value" id="finalErrors">0</span>
+                </div>
+                <div class="result-stat">
+                    <span class="result-label">XP EARNED</span>
+                    <span class="result-value" id="finalXP">0</span>
+                </div>
+                <div class="result-stat">
+                    <span class="result-label">BEST STREAK</span>
+                    <span class="result-value" id="finalStreak">0</span>
+                </div>
+            </div>
+
+            <!-- ACHIEVEMENTS -->
+            <div class="achievements-section" id="achievementsSection">
+                <h3>ACHIEVEMENTS UNLOCKED</h3>
+                <div class="achievements-list" id="achievementsList"></div>
+            </div>
+
+            <!-- RESULT GRAPH -->
+            <div class="result-graph">
+                <canvas id="performanceChart"></canvas>
+            </div>
+
+            <!-- ACTION BUTTONS -->
+            <div class="results-actions">
+                <button class="btn-secondary" onclick="viewReplay()">REPLAY</button>
+                <button class="btn-primary" onclick="transitionToHome()">HOME</button>
+                <button class="btn-secondary" onclick="exportStats()">EXPORT DATA</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- STATS SCREEN -->
+    <div id="statsScreen" class="screen stats-screen">
+        <div class="stats-container">
+            <button class="btn-back" onclick="switchToHome()">← BACK</button>
+
+            <h2 class="section-title">YOUR STATISTICS</h2>
+
+            <!-- STATS SUMMARY -->
+            <div class="stats-summary">
+                <div class="stats-card glass-effect">
+                    <h3>Total Tests</h3>
+                    <p class="stats-big" id="statsTotalTests">0</p>
+                </div>
+                <div class="stats-card glass-effect">
+                    <h3>Average WPM</h3>
+                    <p class="stats-big" id="statsAvgWPM">0</p>
+                </div>
+                <div class="stats-card glass-effect">
+                    <h3>Best WPM</h3>
+                    <p class="stats-big" id="statsBestWPM">0</p>
+                </div>
+                <div class="stats-card glass-effect">
+                    <h3>Total XP</h3>
+                    <p class="stats-big" id="statsTotalXP">0</p>
+                </div>
+            </div>
+
+            <!-- PERFORMANCE CHART -->
+            <div class="chart-container glass-effect">
+                <h3>PERFORMANCE HISTORY</h3>
+                <canvas id="historyChart"></canvas>
+            </div>
+
+            <!-- HISTORY TABLE -->
+            <div class="history-table glass-effect">
+                <h3>RECENT TESTS</h3>
+                <table id="historyTableBody">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>WPM</th>
+                            <th>Accuracy</th>
+                            <th>Duration</th>
+                        </tr>
+                    </thead>
+                    <tbody id="historyTableRows">
+                    </tbody>
+                </table>
+            </div>
+
+            <button class="btn-danger" onclick="resetAllData()">RESET ALL DATA</button>
+        </div>
+    </div>
+
+    <!-- SETTINGS SCREEN -->
+    <div id="settingsScreen" class="screen settings-screen">
+        <div class="settings-container">
+            <button class="btn-back" onclick="switchToHome()">← BACK</button>
+
+            <h2 class="section-title">SETTINGS</h2>
+
+            <!-- USER NAME -->
+            <div class="settings-group glass-effect">
+                <h3>USERNAME</h3>
+                <div class="settings-input-group">
+                    <input type="text" id="usernameInput" class="glass-effect settings-input"
+                        placeholder="Enter username">
+                    <button class="btn-primary" onclick="saveUsername()">SAVE</button>
+                </div>
+            </div>
+
+            <!-- SOUND SETTINGS -->
+            <div class="settings-group glass-effect">
+                <h3>AUDIO</h3>
+                <label class="toggle-option">
+                    <input type="checkbox" id="soundToggle" onchange="toggleSound()">
+                    <span>Enable Typing Sounds</span>
+                </label>
+                <label class="toggle-option">
+                    <input type="checkbox" id="musicToggle" onchange="toggleMusic()">
+                    <span>Background Music</span>
+                </label>
+            </div>
+
+            <!-- VISUAL SETTINGS -->
+            <div class="settings-group glass-effect">
+                <h3>VISUAL</h3>
+                <label class="toggle-option">
+                    <input type="checkbox" id="keyboardToggle" onchange="toggleKeyboard()">
+                    <span>Show Virtual Keyboard</span>
+                </label>
+                <label class="toggle-option">
+                    <input type="checkbox" id="particlesToggle" onchange="toggleParticles()" checked>
+                    <span>Animated Particles</span>
+                </label>
+                <label class="toggle-option">
+                    <input type="checkbox" id="vibrationToggle" onchange="toggleVibration()" checked>
+                    <span>Haptic Feedback</span>
+                </label>
+            </div>
+
+            <!-- THEME SELECTOR -->
+            <div class="settings-group glass-effect">
+                <h3>THEME</h3>
+                <div class="theme-selector">
+                    <button class="theme-btn theme-btn-1" onclick="setTheme('neon')" title="Neon">◉</button>
+                    <button class="theme-btn theme-btn-2" onclick="setTheme('cyberpunk')" title="Cyberpunk">◉</button>
+                    <button class="theme-btn theme-btn-3" onclick="setTheme('cosmic')" title="Cosmic">◉</button>
+                </div>
+            </div>
+
+            <!-- LANGUAGE -->
+            <div class="settings-group glass-effect">
+                <h3>LANGUAGE</h3>
+                <select id="languageSelect" class="glass-effect settings-input" onchange="changeLanguage()">
+                    <option value="en">English</option>
+                    <option value="es">Spanish</option>
+                    <option value="fr">French</option>
+                    <option value="de">German</option>
+                </select>
+            </div>
+
+            <!-- EXPORT / IMPORT -->
+            <div class="settings-group glass-effect">
+                <h3>DATA</h3>
+                <button class="btn-secondary" onclick="exportStats()">EXPORT DATA</button>
+                <button class="btn-secondary" onclick="importStats()">IMPORT DATA</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- CONFETTI EFFECT -->
+    <div id="confettiContainer"></div>
+
+    <!-- LOADING SCREEN -->
+    <div id="loadingScreen" class="loading-screen">
+        <div class="loading-spinner">
+            <div class="spinner-ring"></div>
+            <p id="loadingText">Initializing ALPHABOARD...</p>
+        </div>
+        <div class="loading-progress">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

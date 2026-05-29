@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="ALPHABOARD - Premium Typing Practice">
+    <meta name="theme-color" content="#0066ff">
+    <title>ALPHABOARD - Typing Master</title>
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <!-- LOADING SCREEN -->
+    <div class="loading-screen" id="loadingScreen">
+        <div class="loader"></div>
+        <p>ALPHABOARD</p>
+    </div>
+
+    <!-- HOME SCREEN -->
+    <div class="screen home-screen active" id="homeScreen">
+        <nav class="navbar">
+            <div class="logo-container">
+                <svg class="logo" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="logoGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" style="stop-color:#0066ff;stop-opacity:1" />
+                            <stop offset="100%" style="stop-color:#00d4ff;stop-opacity:1" />
+                        </linearGradient>
+                    </defs>
+                    <rect x="15" y="25" width="70" height="50" fill="url(#logoGradient)" rx="6" />
+                    <text x="50" y="62" font-size="32" font-weight="700" fill="white" text-anchor="middle"
+                        font-family="Inter">AB</text>
+                </svg>
+                <span>ALPHABOARD</span>
+            </div>
+            <div class="nav-actions">
+                <button class="nav-btn" onclick="app.openStats()" title="Statistics">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="3" width="7" height="7"></rect>
+                        <rect x="14" y="3" width="7" height="7"></rect>
+                        <rect x="14" y="14" width="7" height="7"></rect>
+                        <rect x="3" y="14" width="7" height="7"></rect>
+                    </svg>
+                </button>
+                <button class="nav-btn" onclick="app.openSettings()" title="Settings">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="3"></circle>
+                        <path
+                            d="M12 1v6m0 6v6M4.22 4.22l4.24 4.24m5.08 5.08l4.24 4.24M1 12h6m6 0h6m-17.78 7.78l4.24-4.24m5.08-5.08l4.24-4.24">
+                        </path>
+                    </svg>
+                </button>
+            </div>
+        </nav>
+
+        <main class="home-content">
+            <div class="hero-section">
+                <h1>Typing Master</h1>
+                <p>Improve your typing speed and accuracy</p>
+            </div>
+
+            <div class="mode-selection">
+                <h2>Choose Mode</h2>
+                <div class="mode-grid">
+                    <button class="mode-btn" onclick="app.selectMode('words')">
+                        <div class="mode-title">Words</div>
+                        <div class="mode-desc">Practice individual words</div>
+                    </button>
+                    <button class="mode-btn" onclick="app.selectMode('sentences')">
+                        <div class="mode-title">Sentences</div>
+                        <div class="mode-desc">Type complete sentences</div>
+                    </button>
+                    <button class="mode-btn" onclick="app.selectMode('paragraph')">
+                        <div class="mode-title">Paragraph</div>
+                        <div class="mode-desc">Long-form typing test</div>
+                    </button>
+                    <button class="mode-btn" onclick="app.selectMode('challenge')">
+                        <div class="mode-title">Challenge</div>
+                        <div class="mode-desc">Dynamic speed race</div>
+                    </button>
+                </div>
+            </div>
+
+            <div class="time-selection" id="timeSelection" style="display: none;">
+                <h2>Duration</h2>
+                <div class="time-buttons">
+                    <button class="time-btn" onclick="app.selectTime(30, this)">30s</button>
+                    <button class="time-btn active" onclick="app.selectTime(60, this)">60s</button>
+                    <button class="time-btn" onclick="app.selectTime(120, this)">2m</button>
+                </div>
+            </div>
+
+            <div class="start-section" id="startSection" style="display: none;">
+                <button class="btn-primary btn-large" onclick="app.startSession()">
+                    START TEST
+                </button>
+            </div>
+        </main>
+    </div>
+
+    <!-- TYPING SCREEN -->
+    <div class="screen typing-screen" id="typingScreen">
+        <header class="typing-header">
+            <div class="timer-widget">
+                <svg class="timer-circle" viewBox="0 0 120 120">
+                    <circle cx="60" cy="60" r="54" class="timer-bg"></circle>
+                    <circle cx="60" cy="60" r="54" class="timer-progress" id="timerProgress"></circle>
+                </svg>
+                <div class="timer-display" id="timerDisplay">60</div>
+            </div>
+
+            <div class="stats-display">
+                <div class="stat">
+                    <span class="label">WPM</span>
+                    <span class="value" id="wpmValue">0</span>
+                </div>
+                <div class="stat">
+                    <span class="label">ACC</span>
+                    <span class="value" id="accValue">100%</span>
+                </div>
+                <div class="stat">
+                    <span class="label">ERRORS</span>
+                    <span class="value" id="errorValue">0</span>
+                </div>
+            </div>
+
+            <div class="controls">
+                <button class="control-btn" onclick="app.pauseSession()" id="pauseBtn" title="Pause">
+                    <svg class="control-icon" viewBox="0 0 24 24" fill="currentColor">
+                        <rect x="6" y="4" width="4" height="16"></rect>
+                        <rect x="14" y="4" width="4" height="16"></rect>
+                    </svg>
+                </button>
+                <button class="control-btn" onclick="app.resetSession()" title="Reset">
+                    <svg class="control-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+                        <path d="M3 3v5h5"></path>
+                    </svg>
+                </button>
+            </div>
+        </header>
+
+        <div class="typing-area">
+            <div class="text-display glass-effect">
+                <div id="textDisplay"></div>
+                <div class="cursor"></div>
+            </div>
+            <input type="text" id="typingInput" class="typing-input" placeholder="Click here and start typing..."
+                spellcheck="false" autocomplete="off">
+        </div>
+    </div>
+
+    <!-- RESULTS SCREEN -->
+    <div class="screen results-screen" id="resultsScreen">
+        <div class="results-container glass-effect">
+            <button class="close-btn" onclick="app.backToHome()">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+
+            <div class="results-header">
+                <h1>Test Complete!</h1>
+                <p id="resultMessage"></p>
+            </div>
+
+            <div class="results-stats">
+                <div class="result-stat large">
+                    <span class="label">WPM</span>
+                    <span class="value" id="resultWPM">0</span>
+                </div>
+                <div class="result-stat">
+                    <span class="label">Accuracy</span>
+                    <span class="value" id="resultAcc">0%</span>
+                </div>
+                <div class="result-stat">
+                    <span class="label">Characters</span>
+                    <span class="value" id="resultChars">0</span>
+                </div>
+                <div class="result-stat">
+                    <span class="label">Errors</span>
+                    <span class="value" id="resultErrors">0</span>
+                </div>
+            </div>
+
+            <canvas id="performanceChart" class="result-chart"></canvas>
+
+            <div class="result-actions">
+                <button class="btn-secondary" onclick="app.backToHome()">HOME</button>
+                <button class="btn-primary" onclick="app.startSession()">RETRY</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- STATS SCREEN -->
+    <div class="screen stats-screen" id="statsScreen">
+        <div class="stats-container">
+            <button class="close-btn" onclick="app.backToHome()">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+
+            <h1>Your Statistics</h1>
+
+            <div class="stats-grid">
+                <div class="stat-card glass-effect">
+                    <span class="stat-label">Best WPM</span>
+                    <span class="stat-number" id="statBestWPM">0</span>
+                </div>
+                <div class="stat-card glass-effect">
+                    <span class="stat-label">Average WPM</span>
+                    <span class="stat-number" id="statAvgWPM">0</span>
+                </div>
+                <div class="stat-card glass-effect">
+                    <span class="stat-label">Tests Completed</span>
+                    <span class="stat-number" id="statTests">0</span>
+                </div>
+                <div class="stat-card glass-effect">
+                    <span class="stat-label">Total Time</span>
+                    <span class="stat-number" id="statTime">0m</span>
+                </div>
+            </div>
+
+            <div class="history-section glass-effect">
+                <h2>Recent Tests</h2>
+                <table id="historyTable">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>WPM</th>
+                            <th>Accuracy</th>
+                            <th>Time</th>
+                        </tr>
+                    </thead>
+                    <tbody id="historyBody">
+                    </tbody>
+                </table>
+            </div>
+
+            <button class="btn-danger" onclick="app.resetAllData()">Clear All Data</button>
+        </div>
+    </div>
+
+    <!-- SETTINGS SCREEN -->
+    <div class="screen settings-screen" id="settingsScreen">
+        <div class="settings-container">
+            <button class="close-btn" onclick="app.backToHome()">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+
+            <h1>Settings</h1>
+
+            <div class="settings-group glass-effect">
+                <div class="setting-item">
+                    <div class="setting-label">Sound Effects</div>
+                    <label class="toggle">
+                        <input type="checkbox" id="soundToggle" onchange="app.toggleSound()">
+                        <span class="toggle-slider"></span>
+                    </label>
+                </div>
+
+                <div class="setting-item">
+                    <div class="setting-label">Background Music</div>
+                    <label class="toggle">
+                        <input type="checkbox" id="musicToggle" onchange="app.toggleMusic()">
+                        <span class="toggle-slider"></span>
+                    </label>
+                </div>
+
+                <div class="setting-item">
+                    <div class="setting-label">Theme</div>
+                    <div class="theme-selector">
+                        <button class="theme-option" onclick="app.setTheme('dark', this)"
+                            data-theme="dark">Dark</button>
+                        <button class="theme-option" onclick="app.setTheme('light', this)"
+                            data-theme="light">Light</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/data.js"></script>
+    <script src="js/typing-engine.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/app.js"></script>
+</body>
+
+</html>
